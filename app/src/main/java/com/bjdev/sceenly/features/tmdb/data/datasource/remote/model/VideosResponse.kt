@@ -1,0 +1,11 @@
+package com.bjdev.sceenly.features.tmdb.data.datasource.remote.model
+
+data class VideosResponse(
+    val results: List<VideoDto>
+)
+
+data class VideoDto(
+    val key: String,
+    val name: String,
+    val type: String
+)

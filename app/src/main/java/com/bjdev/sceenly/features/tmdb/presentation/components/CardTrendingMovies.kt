@@ -26,6 +26,7 @@ fun CardTrendingMovie(
     Card(
         modifier = modifier
             .width(160.dp)
+            .height(350.dp)
             .padding(8.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
@@ -61,18 +62,18 @@ fun CardTrendingMovie(
             Spacer(modifier = Modifier.height(4.dp))
 
             // Fecha de lanzamiento y rating
-            Row(
+            Column(
                 modifier = Modifier
                     .padding(horizontal = 8.dp, vertical = 4.dp)
                     .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = movie.releaseDate ?: "-",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Spacer(modifier= Modifier.height(5.dp))
                 Text(
                     text = "⭐ ${movie.rating}",
                     style = MaterialTheme.typography.bodySmall,

@@ -12,19 +12,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bjdev.sceenly.features.tmdb.domain.entities.Movie
 import com.bjdev.sceenly.features.tmdb.presentation.components.CardTrendingMovie
 import com.bjdev.sceenly.features.tmdb.presentation.viewmodels.GetTrendingMoviesViewModel
-import com.bjdev.sceenly.features.tmdb.presentation.viewmodels.GetTrendingMoviesViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun GetTrendingMoviesScreen(
-    factory: GetTrendingMoviesViewModelFactory
+    viewModel: GetTrendingMoviesViewModel = hiltViewModel()
 ) {
-    val viewModel: GetTrendingMoviesViewModel = viewModel(factory = factory)
+
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(

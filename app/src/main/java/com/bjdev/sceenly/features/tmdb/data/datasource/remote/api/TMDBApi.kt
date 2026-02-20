@@ -1,8 +1,10 @@
-package com.bjdev.sceenly.core.network
+package com.bjdev.sceenly.features.tmdb.data.datasource.remote.api
+
 import com.bjdev.sceenly.features.tmdb.data.datasource.remote.model.MovieDetailDto
 import com.bjdev.sceenly.features.tmdb.data.datasource.remote.model.TrendingMoviesResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
+
 interface TMDBApi {
     @GET("trending/movie/day")
     suspend fun getTrendingMovies(): TrendingMoviesResponse
